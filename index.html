@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monica Padolina</title>
+  <meta name="description" content="Personal website of Monica Padolina." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="#" class="logo">MP</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <h1>Hi, I'm Monica.</h1>
+      <p class="lead">Welcome to my corner of the internet. Edit this text in <code>index.html</code>.</p>
+      <a href="#projects" class="button">See my work</a>
+    </section>
+
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <p>Write a few sentences about yourself, what you do, and what you're interested in.</p>
+    </section>
+
+    <section id="projects" class="container section">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Project One</h3>
+          <p>A short description of the project.</p>
+          <a href="#">View →</a>
+        </article>
+        <article class="card">
+          <h3>Project Two</h3>
+          <p>A short description of the project.</p>
+          <a href="#">View →</a>
+        </article>
+        <article class="card">
+          <h3>Project Three</h3>
+          <p>A short description of the project.</p>
+          <a href="#">View →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <p>Find me on <a href="https://github.com/">GitHub</a> or <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> Monica Padolina</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
