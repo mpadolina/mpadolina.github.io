@@ -2,3 +2,9 @@
 node_modules/
 .vscode/
 .idea/
+.claude/
+PRODUCT.md
+DESIGN.md
+.impeccable/
+.taste-skill/
+shots/
