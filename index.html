@@ -3,67 +3,289 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monica Padolina</title>
-  <meta name="description" content="Personal website of Monica Padolina." />
+  <title>Monica Padolina · Conversational Designer</title>
+  <meta name="description" content="Monica Padolina designs conversational AI: how an assistant figures out what someone is asking and gets them where they need to go." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Pixel fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Set day/night theme before the page paints (avoids a flash) -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <nav class="container nav">
       <a href="#" class="logo">MP</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <ul class="hotbar">
+        <li><a href="#about"><span data-sprite="chat" data-scale="2"></span><span class="slot-label">About</span></a></li>
+        <li><a href="#experience"><span data-sprite="floppy" data-scale="2"></span><span class="slot-label">Experience</span></a></li>
+        <li><a href="#education"><span data-sprite="cap" data-scale="2"></span><span class="slot-label">Education</span></a></li>
+        <li><a href="#contact"><span data-sprite="mug" data-scale="2"></span><span class="slot-label">Contact</span></a></li>
       </ul>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">◐</button>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Switch to night mode">
+        <span class="icon-sun" data-sprite="sun" data-scale="2"></span>
+        <span class="icon-moon" data-sprite="moon" data-scale="2"></span>
+      </button>
     </nav>
   </header>
 
   <main>
-    <section class="hero container">
-      <h1>Hi, I'm Monica.</h1>
-      <p class="lead">Welcome to my corner of the internet. Edit this text in <code>index.html</code>.</p>
-      <a href="#projects" class="button">See my work</a>
+    <!-- Hero scene -->
+    <section class="hero">
+      <div class="sky" aria-hidden="true">
+        <div class="stars"></div>
+        <span class="cloud cloud-1" data-sprite="cloud" data-scale="6"></span>
+        <span class="cloud cloud-2" data-sprite="cloud" data-scale="4"></span>
+        <span class="cloud cloud-3" data-sprite="cloud" data-scale="5"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="panel dialog">
+          <p class="dialog-name">Monica</p>
+          <div class="dialog-body">
+            <figure class="portrait">
+              <img src="assets/me.jpg" width="480" height="480" alt="Monica as a little kid at her birthday, in a red dress with a lace collar" />
+            </figure>
+            <div class="dialog-text">
+              <h1>Hi, I'm Monica.</h1>
+              <p class="role">Conversational Designer for AI Agents</p>
+              <p class="lead">I design conversational AI: how an assistant figures out what someone is asking and gets them to where they actually need to go.</p>
+              <p class="location">Dumaguete, Philippines</p>
+              <a href="#experience" class="button">See my journey &gt;</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-scene" aria-hidden="true">
+          <div class="desk-items">
+            <span data-sprite="monitor" data-scale="7"></span>
+            <span data-sprite="mug" data-scale="5"></span>
+            <span class="crawler" data-sprite="bug" data-scale="2"></span>
+          </div>
+          <div class="desk"></div>
+          <div class="desk-legs"><span></span><span></span></div>
+        </div>
+      </div>
+
+      <div class="ground" aria-hidden="true"></div>
     </section>
 
+    <!-- About -->
     <section id="about" class="container section">
-      <h2>About</h2>
-      <p>Write a few sentences about yourself, what you do, and what you're interested in.</p>
-    </section>
+      <div class="panel">
+        <h2><span data-sprite="chat" data-scale="3"></span> About</h2>
+        <p>In practice my work covers conversation and prompt design, UX writing, and a lot of the operational setup behind the conversation that users never see.</p>
+        <p>I studied English Literature and Computer Science, and that combination is a really big part of why I like this work. So much of conversation design is understanding what people mean, and then being realistic about what the technology underneath can support.</p>
+        <p>What I'm most interested in now is AI that can deal with ambiguity well, and that knows when something shouldn't be automated at all. I like it when AI sounds natural. But what I care about most is whether it's actually easy to use.</p>
 
-    <section id="projects" class="container section">
-      <h2>Projects</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Project One</h3>
-          <p>A short description of the project.</p>
-          <a href="#">View →</a>
-        </article>
-        <article class="card">
-          <h3>Project Two</h3>
-          <p>A short description of the project.</p>
-          <a href="#">View →</a>
-        </article>
-        <article class="card">
-          <h3>Project Three</h3>
-          <p>A short description of the project.</p>
-          <a href="#">View →</a>
-        </article>
+        <div class="inventory-grid">
+          <div>
+            <h3 class="mini-title">Focus areas</h3>
+            <ul class="inventory">
+              <li>Conversation design</li>
+              <li>Prompt engineering</li>
+              <li>UX writing</li>
+              <li>Self-service solutions</li>
+              <li>Cross-functional team leadership</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mini-title">Tools I've worked with</h3>
+            <ul class="inventory">
+              <li>OpenAI Assistants</li>
+              <li>Salesforce Agentforce</li>
+              <li>Salesforce Einstein</li>
+              <li>Figma</li>
+              <li>Laravel / PHP</li>
+              <li>MySQL</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
+    <!-- Experience -->
+    <section id="experience" class="container section">
+      <h2 class="section-title"><span data-sprite="floppy" data-scale="3"></span> Experience</h2>
+
+      <ol class="quest-log">
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="chat" data-scale="3"></span>
+            <div>
+              <h3>Conversational Designer</h3>
+              <p class="quest-org">Hello Patient</p>
+            </div>
+            <span class="badge badge-current">Current</span>
+          </div>
+          <p class="quest-date">Aug 2026 – Present</p>
+          <p>Conversation and prompt design, UX writing, and the operational setup behind the conversation.</p>
+        </li>
+
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="branch" data-scale="3"></span>
+            <div>
+              <h3>Customer Experience Design Specialist</h3>
+              <p class="quest-org">Multitude · Cebu City</p>
+            </div>
+          </div>
+          <p class="quest-date">Aug 2023 – Oct 2026</p>
+          <p>Owned chatbot products serving 14 countries, shaping how they guide users through complex issues while reducing the need for human escalation.</p>
+          <ul>
+            <li>Designed conversational flows that improved clarity and reduced transfer rates across multiple markets.</li>
+            <li>Implemented agentic AI solutions using OpenAI Assistants, Salesforce Agentforce, and Einstein to expand self-service.</li>
+            <li>Refined intent recognition and response accuracy through analysis of user behavior and feedback.</li>
+            <li>Defined messaging standards for a consistent assistant voice across journeys and regions.</li>
+            <li>Tracked CSAT, NPS, CES, and containment on KPI dashboards to drive data-informed improvements.</li>
+            <li>Designed recovery flows that preserve user trust during outages, delays, and system failures.</li>
+            <li>Developed reusable conversation patterns to support scaling without creating design debt.</li>
+          </ul>
+        </li>
+
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="terminal" data-scale="3"></span>
+            <div>
+              <h3>Software Engineer</h3>
+              <p class="quest-org">Spice Factory Philippines</p>
+            </div>
+          </div>
+          <p class="quest-date">Jan 2023 – Aug 2023</p>
+          <p>Worked on web applications with a focus on usability and reliability.</p>
+          <ul>
+            <li>Developed responsive applications using Laravel, PHP, MySQL, and modern front-end frameworks.</li>
+            <li>Collaborated on wireframes and prototypes in Figma to improve user flow and accessibility.</li>
+            <li>Conducted QA testing to find friction points and keep user experiences consistent.</li>
+          </ul>
+        </li>
+
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="bug" data-scale="3"></span>
+            <div>
+              <h3>AI Dialogue Analyst</h3>
+              <p class="quest-org">WIZ.AI</p>
+            </div>
+          </div>
+          <p class="quest-date">Nov 2022 – Jan 2023</p>
+          <p>Focused on improving chatbot accuracy and conversational reliability.</p>
+          <ul>
+            <li>Designed and tested dialog scripts to improve intent recognition and response relevance.</li>
+            <li>Identified and resolved ASR and NLU issues affecting chatbot understanding.</li>
+            <li>Reviewed transcripts to improve training data quality and conversational consistency.</li>
+          </ul>
+        </li>
+
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="scroll" data-scale="3"></span>
+            <div>
+              <h3>Freelance Writer</h3>
+              <p class="quest-org">Freelance</p>
+            </div>
+          </div>
+          <p class="quest-date">Mar 2018 – Oct 2022</p>
+          <ul>
+            <li>Produced research-based content on blockchain and emerging technologies.</li>
+            <li>Applied structured writing principles to improve clarity and reader comprehension.</li>
+            <li>Used SEO strategies to improve reach and discoverability.</li>
+          </ul>
+        </li>
+
+        <li class="quest">
+          <div class="quest-head">
+            <span class="quest-icon" data-sprite="cap" data-scale="3"></span>
+            <div>
+              <h3>Student Assistant</h3>
+              <p class="quest-org">Cebu Normal University</p>
+            </div>
+          </div>
+          <p class="quest-date">Aug 2014 – Aug 2017</p>
+          <p>Supported faculty with scheduling, records, and instructional materials.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="container section">
+      <div class="panel">
+        <h2><span data-sprite="cap" data-scale="3"></span> Education</h2>
+        <ul class="edu-list">
+          <li>
+            <h3>Master of Business Administration</h3>
+            <p>Silliman University · Management and Operations</p>
+            <p class="quest-date">2025 – 2027 <span class="badge">In progress</span></p>
+          </li>
+          <li>
+            <h3>BS Computer Science</h3>
+            <p>University of Cebu</p>
+            <p class="quest-date">2021 – 2024</p>
+          </li>
+          <li>
+            <h3>Juris Doctor</h3>
+            <p>University of San Carlos</p>
+            <p class="quest-date">2018 – 2020</p>
+          </li>
+          <li>
+            <h3>BA English Literature</h3>
+            <p>Cebu Normal University</p>
+            <p class="quest-date">2014 – 2018</p>
+          </li>
+        </ul>
+
+        <div class="inventory-grid">
+          <div>
+            <h3 class="mini-title">Certifications</h3>
+            <ul class="inventory">
+              <li>AI Project Management</li>
+              <li>GenAI Chatbots: Create and Deploy OpenAI-Powered Chatbots</li>
+              <li>Introduction to AI: Key Concepts and Applications</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="mini-title">Honors</h3>
+            <ul class="inventory inventory-gold">
+              <li>Cum Laude</li>
+              <li>Academic Excellence Award</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact" class="container section">
-      <h2>Contact</h2>
-      <p>Find me on <a href="https://github.com/">GitHub</a> or <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+      <div class="panel">
+        <h2><span data-sprite="mug" data-scale="3"></span> Contact</h2>
+        <p>Want to talk conversational AI? Grab a coffee and say hi on LinkedIn.</p>
+        <div class="button-row">
+          <a class="button button-alt" href="https://www.linkedin.com/in/monica-padolina/">LinkedIn</a>
+          <a class="button" href="https://github.com/mpadolina">GitHub</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <p>© <span id="year"></span> Monica Padolina</p>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Monica Padolina · Built with HTML, CSS &amp; coffee</p>
+    </div>
   </footer>
 
+  <script src="js/sprites.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

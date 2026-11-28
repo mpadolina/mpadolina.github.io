@@ -6,8 +6,9 @@ A plain HTML/CSS/JS site, ready for GitHub Pages. No build step.
 
 ```
 index.html        # main page
-css/styles.css    # styles (colors are set at the top as variables)
-js/main.js        # dark mode toggle + footer year
+css/styles.css    # styles (day + night colors are set at the top)
+js/main.js        # day/night toggle + footer year
+js/sprites.js     # pixel-art sprites (edit the grids to change the art)
 assets/           # images, favicon, etc.
 .nojekyll         # tells GitHub Pages to serve files as-is
 ```
