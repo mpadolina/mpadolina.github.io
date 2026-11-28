@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found · Monica Padolina</title>
+  <meta name="robots" content="noindex" />
+  <!-- GitHub Pages serves this page at any missing URL, so every path starts at the site root -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preload" href="/assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/styles.css" />
+
+  <!-- Use the visitor's saved day/night choice -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <section class="hero hero-404">
+      <div class="sky" aria-hidden="true">
+        <div class="stars"></div>
+        <span class="cloud cloud-1" data-sprite="cloud" data-scale="6"></span>
+        <span class="cloud cloud-2" data-sprite="cloud" data-scale="4"></span>
+        <span class="cloud cloud-3" data-sprite="cloud" data-scale="5"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="panel dialog">
+          <p class="dialog-name">404</p>
+          <h1>Page not found.</h1>
+          <p class="lead">This page wandered off the map. It may have moved, or the link has a typo.</p>
+          <div class="button-row">
+            <a class="button" href="/">Back home</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ground" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="/js/sprites.js"></script>
+</body>
+</html>

@@ -1,4 +1,40 @@
 /* =========================================================
+   Pixel fonts, self-hosted (licences in assets/fonts)
+   ========================================================= */
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/press-start-2p-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Press Start 2P";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/press-start-2p-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/vt323-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "VT323";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/vt323-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* =========================================================
    Theme colors — "day" (light) and "night" (dark)
    Change these to restyle the whole site.
    ========================================================= */
@@ -36,6 +72,10 @@
   --cloud-opacity: 1;
   --star-opacity: 0;
 
+  --sprite-ink: #2b1d14; /* sprite outlines */
+  --focus: var(--ink);   /* keyboard focus ring */
+  --header-h: 76px;      /* kept current by js/main.js */
+
   --pixel-font: "Press Start 2P", ui-monospace, Menlo, monospace;
   --body-font: "VT323", ui-monospace, Menlo, monospace;
   --max-width: 980px;
@@ -71,6 +111,9 @@
 
   --cloud-opacity: 0.18;
   --star-opacity: 1;
+
+  --sprite-ink: var(--muted);
+  --focus: var(--accent);
   color-scheme: dark;
 }
 
@@ -79,7 +122,11 @@
    ========================================================= */
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Keep jump-link targets clear of the sticky header and its shadow */
+  scroll-padding-top: calc(var(--header-h) + 4px);
+}
 
 body {
   margin: 0;
@@ -94,14 +141,17 @@ body {
     linear-gradient(90deg, var(--page-dot) 4px, transparent 4px);
   background-size: 32px 32px, 32px 32px;
   background-position: 0 0, 16px 16px;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 h1, h2, h3 {
   font-family: var(--pixel-font);
   font-weight: 400;
   line-height: 1.4;
+  text-wrap: balance;
 }
+
+/* No lone last word on its own line */
+p, li { text-wrap: pretty; }
 
 a { color: var(--link); }
 
@@ -112,14 +162,53 @@ code {
 }
 
 :focus-visible {
-  outline: 3px dashed var(--accent);
+  outline: 3px dashed var(--focus);
   outline-offset: 3px;
 }
 
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Skip link: off-screen until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 10px 14px;
+  font-family: var(--pixel-font);
+  font-size: 0.75rem;
+  color: var(--ink);
+  background: var(--accent);
+  border: 4px solid var(--ink);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+
 ::selection { background: var(--accent); color: var(--ink); }
+
+/* Day/night switch: one stepped fade of the whole page (see js/main.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: steps(4);
+}
 
 [data-sprite] { display: inline-flex; line-height: 0; }
 [data-sprite] svg { image-rendering: pixelated; }
+/* Sprite outlines follow the theme so they stay visible at night */
+[data-sprite] .px-ink { fill: var(--sprite-ink); }
 
 .container {
   max-width: var(--max-width);
@@ -157,6 +246,7 @@ code {
   );
   border-bottom: 4px solid var(--ink);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+  --focus: var(--accent-light);
 }
 
 .nav {
@@ -166,13 +256,22 @@ code {
   min-height: 72px;
 }
 
+/* "MP" sits on a dark plank so it stays readable on the wood */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 10px;
   font-family: var(--pixel-font);
   font-size: 1rem;
   color: var(--accent-light);
   text-decoration: none;
   text-shadow: 3px 3px 0 var(--ink);
+  background: var(--wood-dark);
+  border: 4px solid var(--ink);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.3);
 }
+.logo:active { box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3); }
 
 .hotbar {
   display: flex;
@@ -187,21 +286,39 @@ code {
 .hotbar a {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 10px;
   background: var(--panel);
   border: 3px solid var(--ink);
   box-shadow: inset -3px -3px 0 var(--panel-edge);
   color: var(--text);
   text-decoration: none;
-  font-family: var(--pixel-font);
-  font-size: 0.55rem;
+  font-family: var(--body-font);
+  font-size: 1.25rem;
+  line-height: 1;
 }
+.hotbar a:active { box-shadow: inset 3px 3px 0 var(--panel-edge); }
 
-.hotbar a:hover {
+/* The section you're reading lights up (set by js/main.js) */
+.hotbar a[aria-current] {
   background: var(--accent-light);
   box-shadow: inset -3px -3px 0 var(--accent);
   color: var(--ink);
+  --sprite-ink: #2b1d14; /* dark outlines on the light slot, day or night */
+}
+
+/* Hover only on devices with a real pointer, so taps don't leave it stuck */
+@media (hover: hover) and (pointer: fine) {
+  .hotbar a:hover {
+    background: var(--accent-light);
+    box-shadow: inset -3px -3px 0 var(--accent);
+    color: var(--ink);
+    --sprite-ink: #2b1d14;
+  }
+  .hotbar a:hover:active { box-shadow: inset 3px 3px 0 var(--accent); }
 }
 
 .theme-toggle {
@@ -215,7 +332,10 @@ code {
   border: 4px solid var(--ink);
   box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.3);
 }
-.theme-toggle:hover { background: var(--wood-light); }
+.theme-toggle:active { box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { background: var(--wood-light); }
+}
 .icon-moon { display: none !important; }
 [data-theme="dark"] .icon-sun { display: none !important; }
 [data-theme="dark"] .icon-moon { display: inline-flex !important; }
@@ -236,7 +356,6 @@ code {
   position: absolute;
   opacity: var(--cloud-opacity);
   animation: drift linear infinite;
-  transition: opacity 0.3s;
 }
 .cloud-1 { top: 8%;  animation-duration: 70s; animation-delay: -10s; }
 .cloud-2 { top: 26%; animation-duration: 95s; animation-delay: -60s; }
@@ -248,24 +367,68 @@ code {
 }
 
 .stars {
+  --star-field:
+    80px 40px #fff, 210px 90px #ffe08f, 340px 30px #fff, 470px 120px #fff,
+    600px 50px #ffe08f, 730px 100px #fff, 860px 35px #fff, 990px 80px #fff,
+    1120px 45px #ffe08f, 1250px 110px #fff, 1380px 60px #fff, 150px 150px #fff,
+    420px 180px #fff, 680px 170px #ffe08f, 940px 160px #fff, 1200px 190px #fff;
   position: absolute;
   top: 0;
   left: 0;
   width: 4px;
   height: 4px;
   opacity: var(--star-opacity);
-  transition: opacity 0.3s;
   background: #fff;
-  box-shadow:
-    80px 40px #fff, 210px 90px #ffe08f, 340px 30px #fff, 470px 120px #fff,
-    600px 50px #ffe08f, 730px 100px #fff, 860px 35px #fff, 990px 80px #fff,
-    1120px 45px #ffe08f, 1250px 110px #fff, 1380px 60px #fff, 150px 150px #fff,
-    420px 180px #fff, 680px 170px #ffe08f, 940px 160px #fff, 1200px 190px #fff;
+  box-shadow: var(--star-field);
   animation: twinkle 3s steps(2) infinite;
 }
+/* The same star field repeated, so wide screens have stars all the way across */
+.stars::before,
+.stars::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow: var(--star-field);
+}
+.stars::before { left: 1400px; }
+.stars::after { left: 2800px; }
 
 @keyframes twinkle {
   50% { filter: brightness(0.6); }
+}
+
+/* Pause/resume button for the looping animations: top right of the sky,
+   lined up with the content (and the day/night button) on wide screens */
+.motion-toggle {
+  position: absolute;
+  top: 10px;
+  right: max(10px, calc((100% - var(--max-width)) / 2 + 1.25rem));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  background: var(--wood-dark);
+  border: 4px solid var(--ink);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.3);
+}
+.motion-toggle:active { box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3); }
+@media (hover: hover) and (pointer: fine) {
+  .motion-toggle:hover { background: var(--wood-light); }
+}
+.icon-play { display: none !important; }
+[data-motion="paused"] .icon-pause { display: none !important; }
+[data-motion="paused"] .icon-play { display: inline-flex !important; }
+
+[data-motion="paused"] *,
+[data-motion="paused"] *::before,
+[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
 }
 
 .hero-inner {
@@ -286,7 +449,7 @@ code {
   margin: 0;
   padding: 6px 12px;
   font-family: var(--pixel-font);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--ink);
   background: var(--accent);
   border: 4px solid var(--ink);
@@ -319,9 +482,13 @@ code {
   border: 3px solid var(--ink);
 }
 
+/* Press Start 2P is drawn on an 8px grid: it's sharpest at 12, 16, 24 and 32px */
 .hero h1 {
-  font-size: clamp(1.2rem, 3.4vw, 1.9rem);
+  font-size: 1.5rem;
   margin: 0.5rem 0 1rem;
+}
+@media (min-width: 1000px) {
+  .hero h1 { font-size: 2rem; }
 }
 
 .lead {
@@ -403,7 +570,7 @@ code {
   margin-top: 1.5rem;
   padding: 0.85rem 1.1rem;
   font-family: var(--pixel-font);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--ink);
   text-decoration: none;
   background: var(--accent);
@@ -413,7 +580,9 @@ code {
     inset 4px 4px 0 var(--accent-light),
     4px 4px 0 var(--ink);
 }
-.button:hover { filter: brightness(1.06); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { filter: brightness(1.06); }
+}
 .button:active {
   transform: translate(4px, 4px);
   box-shadow:
@@ -434,7 +603,8 @@ code {
     inset 4px 4px 0 var(--alt-light);
 }
 
-.button-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+.button-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.button-row .button { margin-top: 0; }
 
 /* =========================================================
    Sections
@@ -447,7 +617,7 @@ code {
   align-items: center;
   gap: 0.75rem;
   margin: 0 0 1rem;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 .section-title {
@@ -458,7 +628,7 @@ code {
 .role {
   margin: 0 0 0.75rem;
   font-family: var(--pixel-font);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.6;
   color: var(--link);
 }
@@ -474,11 +644,11 @@ code {
 /* Inventory-style chips (focus areas, tools, certs, honors) */
 .inventory-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 1.5rem 2rem;
   margin-top: 1.75rem;
 }
-.mini-title { font-size: 0.7rem; margin: 0 0 0.85rem; }
+.mini-title { font-size: 0.75rem; margin: 0 0 0.85rem; }
 .inventory {
   display: flex;
   flex-wrap: wrap;
@@ -488,7 +658,7 @@ code {
   padding: 0;
 }
 .inventory li {
-  padding: 2px 10px;
+  padding: 4px 10px;
   font-size: 1.2rem;
   background: var(--panel-edge);
   border: 3px solid var(--ink);
@@ -539,12 +709,15 @@ code {
   align-items: center;
   gap: 1rem;
 }
+/* The title block shrinks beside its icon instead of dropping below it */
+.quest-head > div { flex: 1; min-width: 0; }
 .quest-head h3 { font-size: 0.75rem; margin: 0 0 0.35rem; }
 .quest-org { margin: 0; color: var(--link); font-size: 1.3rem; }
+/* Small labels use VT323, which stays readable where Press Start 2P gets too tiny */
 .quest-date {
   margin: 0.75rem 0 0.5rem;
-  font-family: var(--pixel-font);
-  font-size: 0.55rem;
+  font-family: var(--body-font);
+  font-size: 1.25rem;
   color: var(--muted);
 }
 .quest p { margin: 0.5rem 0; max-width: none; }
@@ -555,9 +728,10 @@ code {
 .badge {
   display: inline-block;
   margin-left: auto;
-  padding: 4px 8px;
-  font-family: var(--pixel-font);
-  font-size: 0.5rem;
+  padding: 2px 8px;
+  font-family: var(--body-font);
+  font-size: 1.25rem;
+  line-height: 1;
   color: var(--text);
   background: var(--panel-edge);
   border: 3px solid var(--ink);
@@ -579,26 +753,67 @@ code {
   padding-left: 1rem;
   border-left: 6px solid var(--wood-light);
 }
-.edu-list h3 { font-size: 0.65rem; margin: 0 0 0.4rem; line-height: 1.6; }
+.edu-list h3 { font-size: 0.75rem; margin: 0 0 0.4rem; line-height: 1.6; }
 .edu-list p { margin: 0; }
+
+/* Certifications: long names read better as a list than as chips */
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.cert-list li {
+  padding-left: 1rem;
+  border-left: 6px solid var(--wood-light);
+  line-height: 1.25;
+}
 
 
 /* =========================================================
    Footer
    ========================================================= */
+/* Dark wood so the gold text has enough contrast */
 .site-footer {
   margin-top: 2rem;
-  background-color: var(--wood);
+  background-color: var(--wood-dark);
   background-image: repeating-linear-gradient(
     180deg,
     transparent 0 18px,
-    var(--wood-dark) 18px 20px
+    rgba(0, 0, 0, 0.3) 18px 20px
   );
-  border-top: 4px solid var(--ink);
   color: var(--accent-light);
   text-shadow: 2px 2px 0 var(--ink);
 }
 .site-footer p { margin: 0; padding-block: 1.25rem; }
+/* The hero's grass and dirt return above the footer, so the page ends in the scene */
+.site-footer .ground { border-bottom: 4px solid var(--ink); }
+
+/* =========================================================
+   Not-found page (404.html)
+   ========================================================= */
+.hero-404 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  border-bottom: 0;
+}
+.hero-404 .hero-inner {
+  flex: 1;
+  grid-template-columns: minmax(0, 36rem);
+  justify-content: center;
+  align-items: center;
+  padding-block: 4rem 2rem;
+}
+.hero-404 .dialog { margin-bottom: 0; }
+/* Still clouds and stars: this page has no pause button */
+.hero-404 .cloud,
+.hero-404 .stars { animation: none; }
+.hero-404 .cloud-1 { left: 6%; }
+.hero-404 .cloud-2 { left: 58%; }
+.hero-404 .cloud-3 { left: 30%; }
 
 /* =========================================================
    Animated sprite pixels
@@ -613,14 +828,25 @@ code {
   100% { opacity: 0.9; }
 }
 
+/* Keep the looping sprite details in the hero scene only: steam in the sticky
+   hotbar or a blinking cursor beside a job would flicker while people read */
+.hotbar .px-steam,
+.hotbar .px-blink,
+.section .px-steam,
+.section .px-blink { animation: none; }
+
 /* =========================================================
    Small screens
    ========================================================= */
+@media (max-width: 920px) {
+  /* Stack the hero before the desk or the hero buttons run out of room */
+  .hero-inner { grid-template-columns: 1fr; }
+  .dialog { margin-bottom: 1rem; }
+}
+
 @media (max-width: 760px) {
-  .hero-inner { grid-template-columns: 1fr; padding-top: 3rem; }
   .dialog-body { grid-template-columns: 1fr; gap: 1rem; }
   .portrait { width: 120px; }
-  .dialog { margin-bottom: 1rem; }
   .desk-items [data-sprite="monitor"] svg { width: 144px; height: auto; }
   .desk-items [data-sprite="mug"] svg { width: 48px; height: auto; }
   .desk { width: 260px; }
@@ -629,10 +855,8 @@ code {
     from { transform: translateX(-20px); }
     to   { transform: translateX(170px); }
   }
-}
 
-@media (max-width: 560px) {
-  .nav { gap: 0.6rem; }
+  /* Hotbar shows icons only; the labels stay for screen readers */
   .slot-label {
     position: absolute;
     width: 1px;
@@ -642,15 +866,35 @@ code {
     white-space: nowrap;
   }
   .hotbar a { padding: 6px; }
+}
+
+@media (max-width: 560px) {
+  .nav { gap: 0.6rem; }
   .panel { padding: 1.75rem 1.5rem; }
   .quest { padding: 1.25rem; }
-  .quest-head { flex-wrap: wrap; }
   .quest-log { padding-left: 22px; }
   .quest-log::before { left: 4px; }
   .quest::before { left: -28px; width: 16px; height: 16px; }
 }
 
+@media (max-width: 400px) {
+  .site-header .container { padding-inline: 0.75rem; }
+  .nav { gap: 0.5rem; }
+  .hotbar { gap: 4px; padding: 4px; }
+  /* Let long button labels wrap instead of spilling out of the panel */
+  .button { max-width: 100%; white-space: normal; text-align: center; }
+}
+
+@media (max-width: 355px) {
+  /* Too narrow for the logo plus the hotbar and toggle */
+  .logo { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .cloud, .stars, .crawler, .px-blink, .px-steam { animation: none; }
+  /* Pause the clouds where they are, so they don't stack at the left edge */
+  .cloud { animation-play-state: paused; }
+  .stars, .crawler, .px-blink, .px-steam { animation: none; }
+  /* Nothing moves, so the pause button has nothing to do */
+  .motion-toggle { display: none; }
 }

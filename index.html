@@ -5,29 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monica Padolina · Conversational Designer</title>
   <meta name="description" content="Monica Padolina designs conversational AI: how an assistant figures out what someone is asking and gets them where they need to go." />
+  <link rel="canonical" href="https://mpadolina.github.io/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#a0632e" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#6b4423" media="(prefers-color-scheme: dark)" />
 
-  <!-- Pixel fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+  <!-- Link previews (LinkedIn, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mpadolina.github.io/" />
+  <meta property="og:title" content="Monica Padolina · Conversational Designer" />
+  <meta property="og:description" content="Monica Padolina designs conversational AI: how an assistant figures out what someone is asking and gets them where they need to go." />
+  <meta property="og:image" content="https://mpadolina.github.io/assets/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Monica's pixel-art site: a wooden dialog box saying “Hi, I'm Monica.” beside a desk with a computer and coffee." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Pixel fonts, self-hosted in assets/fonts (no request to Google) -->
+  <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Set day/night theme before the page paints (avoids a flash) -->
+  <!-- Set day/night theme and paused animations before the page paints (avoids a flash) -->
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
+      var t = null, m = null;
+      try { t = localStorage.getItem("theme"); m = localStorage.getItem("motion"); } catch (e) {}
       if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
+      if (m === "paused") document.documentElement.setAttribute("data-motion", "paused");
     })();
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
     <nav class="container nav">
-      <a href="#" class="logo">MP</a>
+      <a href="#top" class="logo">MP<span class="visually-hidden">, Monica Padolina, back to top</span></a>
       <ul class="hotbar">
         <li><a href="#about"><span data-sprite="chat" data-scale="2"></span><span class="slot-label">About</span></a></li>
         <li><a href="#experience"><span data-sprite="floppy" data-scale="2"></span><span class="slot-label">Experience</span></a></li>
@@ -41,7 +58,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero scene -->
     <section class="hero">
       <div class="sky" aria-hidden="true">
@@ -51,19 +68,27 @@
         <span class="cloud cloud-3" data-sprite="cloud" data-scale="5"></span>
       </div>
 
+      <button id="motion-toggle" class="motion-toggle" type="button" aria-label="Pause animations" aria-pressed="false">
+        <span class="icon-pause" data-sprite="pause" data-scale="2"></span>
+        <span class="icon-play" data-sprite="play" data-scale="2"></span>
+      </button>
+
       <div class="container hero-inner">
         <div class="panel dialog">
           <p class="dialog-name">Monica</p>
           <div class="dialog-body">
             <figure class="portrait">
-              <img src="assets/me.jpg" width="480" height="480" alt="Monica as a little kid at her birthday, in a red dress with a lace collar" />
+              <img src="assets/me.jpg" width="300" height="300" alt="Monica as a little kid at her birthday, in a red dress with a lace collar" />
             </figure>
             <div class="dialog-text">
               <h1>Hi, I'm Monica.</h1>
               <p class="role">Conversational Designer for AI Agents</p>
               <p class="lead">I design conversational AI: how an assistant figures out what someone is asking and gets them to where they actually need to go.</p>
               <p class="location">Dumaguete, Philippines</p>
-              <a href="#experience" class="button">See my journey &gt;</a>
+              <div class="button-row">
+                <a href="#experience" class="button">See my journey&nbsp;<span aria-hidden="true">&gt;</span></a>
+                <a href="https://www.linkedin.com/in/monica-padolina/" class="button button-alt">Say hi on LinkedIn</a>
+              </div>
             </div>
           </div>
         </div>
@@ -128,9 +153,8 @@
               <h3>Conversational Designer</h3>
               <p class="quest-org">Hello Patient</p>
             </div>
-            <span class="badge badge-current">Current</span>
           </div>
-          <p class="quest-date">Aug 2026 – Present</p>
+          <p class="quest-date">Aug 2026 – Present <span class="badge badge-current">Current</span></p>
           <p>Conversation and prompt design, UX writing, and the operational setup behind the conversation.</p>
         </li>
 
@@ -249,7 +273,7 @@
         <div class="inventory-grid">
           <div>
             <h3 class="mini-title">Certifications</h3>
-            <ul class="inventory">
+            <ul class="cert-list">
               <li>AI Project Management</li>
               <li>GenAI Chatbots: Create and Deploy OpenAI-Powered Chatbots</li>
               <li>Introduction to AI: Key Concepts and Applications</li>
@@ -272,14 +296,15 @@
         <h2><span data-sprite="mug" data-scale="3"></span> Contact</h2>
         <p>Want to talk conversational AI? Grab a coffee and say hi on LinkedIn.</p>
         <div class="button-row">
-          <a class="button button-alt" href="https://www.linkedin.com/in/monica-padolina/">LinkedIn</a>
-          <a class="button" href="https://github.com/mpadolina">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/monica-padolina/">LinkedIn</a>
+          <a class="button button-alt" href="https://github.com/mpadolina">GitHub</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
+    <div class="ground" aria-hidden="true"></div>
     <div class="container">
       <p>© <span id="year"></span> Monica Padolina · Built with HTML, CSS &amp; coffee</p>
     </div>

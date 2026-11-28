@@ -26,8 +26,9 @@ const COLORS = {
   v: "#ffffff", // steam
 };
 
-// Characters that get a CSS class (for animation)
-const CLASSES = { C: "px-blink", v: "px-steam" };
+// Characters that get a CSS class: outlines follow the day/night theme,
+// and the cursor and steam pixels animate
+const CLASSES = { k: "px-ink", C: "px-blink", v: "px-steam" };
 
 const SPRITES = {
   monitor: [
@@ -192,6 +193,30 @@ const SPRITES = {
     ".ccc......",
     ".cccc.....",
     "...cccc...",
+  ],
+  pause: [
+    "..........",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    ".ccc..ccc.",
+    "..........",
+  ],
+  play: [
+    "..........",
+    ".cc.......",
+    ".cccc.....",
+    ".cccccc...",
+    ".cccccccc.",
+    ".cccccccc.",
+    ".cccccc...",
+    ".cccc.....",
+    ".cc.......",
+    "..........",
   ],
 };
 

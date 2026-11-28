@@ -6,10 +6,12 @@ A plain HTML/CSS/JS site, ready for GitHub Pages. No build step.
 
 ```
 index.html        # main page
-css/styles.css    # styles (day + night colors are set at the top)
-js/main.js        # day/night toggle + footer year
+404.html          # "page not found" page (GitHub Pages shows it for missing URLs)
+css/styles.css    # styles (day + night colors are set near the top)
+js/main.js        # day/night toggle, pause button, current-section highlight, footer year
 js/sprites.js     # pixel-art sprites (edit the grids to change the art)
-assets/           # images, favicon, etc.
+assets/           # images, favicon, home-screen icon, link-preview image
+assets/fonts/     # self-hosted pixel fonts and their licences
 .nojekyll         # tells GitHub Pages to serve files as-is
 ```
 
@@ -40,3 +42,8 @@ Then open http://localhost:8000
 
 Keep all links relative (e.g. `css/styles.css`, not `/css/styles.css`) so the
 site works under a `/<repo-name>/` path too.
+
+The one exception is `404.html`: GitHub Pages shows it at whatever missing URL
+was visited, so its links start at the site root (`/css/styles.css`). That works
+for a `<your-username>.github.io` site. Under a `/<repo-name>/` path, add that
+prefix to its links.
